@@ -1,5 +1,9 @@
 # Scrollweaver
 
+<p align="center">
+  <img src="assets/scrollweaver-big.png" alt="Scrollweaver — PDF translation with layout preserved" width="800">
+</p>
+
 **Scrollweaver** is a local CLI that translates PDF documents while keeping page layout,
 graphics, and multi-column structure intact. It runs entirely in Docker — your host
 only needs Docker Compose.
