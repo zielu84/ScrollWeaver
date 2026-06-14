@@ -1,0 +1,17 @@
+target/
+data/
+.git/
+.gitignore
+*.scrollweaver/
+.env
+config/translator.toml
+.agents/
+AGENTS.md
+SKILLS/
+PROJECT.md
+TASKS.md
+plan-master.md
+prompt-init.md
+tests/
+test.pdf
+.DS_Store

@@ -1,0 +1,70 @@
+services:
+  scrollweaver-dev:
+    build:
+      context: .
+      target: dev
+    working_dir: /app
+    volumes:
+      - .:/app
+      - scrollweaver-cargo-cache:/usr/local/cargo/registry
+      - scrollweaver-target-cache:/app/target
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      RUST_BACKTRACE: "1"
+
+  scrollweaver-dev-build:
+    image: rust:1-bookworm
+    working_dir: /app
+    volumes:
+      - .:/app
+      - scrollweaver-cargo-cache:/usr/local/cargo/registry
+      - scrollweaver-target-cache:/app/target
+    environment:
+      RUST_BACKTRACE: "1"
+    command: ["cargo", "build", "--release"]
+    profiles:
+      - dev
+
+  scrollweaver-cli:
+    build:
+      context: .
+      target: runtime
+    volumes:
+      - ./data:/data
+      - ./config:/config:ro
+    env_file:
+      - path: .env
+        required: false
+    working_dir: /data
+
+  # OpenAI-compatible bridge for Cursor dashboard keys (crsr_…).
+  # Used by providers.cursor; start with: docker compose --profile cursor up -d cursor-openai-api
+  cursor-openai-api:
+    build:
+      context: docker/cursor-openai-api
+    profiles:
+      - cursor
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      PORT: "8080"
+      HOST: 0.0.0.0
+      DEFAULT_MODEL: composer-2.5
+      # Stateless batches — avoids stale in-memory agent sessions after long proxy uptime
+      CURSOR_ENABLE_SESSIONS: "false"
+      CURSOR_AUTO_SESSION: "false"
+    expose:
+      - "8080"
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://127.0.0.1:8080/health"]
+      interval: 5s
+      timeout: 3s
+      start_period: 20s
+      retries: 12
+
+volumes:
+  scrollweaver-cargo-cache:
+  scrollweaver-target-cache:

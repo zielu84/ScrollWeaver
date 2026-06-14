@@ -1,0 +1,42 @@
+# Copy to config/translator.toml (or mount at /config/translator.toml in Docker).
+# API keys are read from environment variables — never store secrets in this file.
+
+default_provider = "openai"
+
+[translation]
+batch_size = 150
+max_retries_transient = 3
+checkpoint_every_batch = true
+max_parallel_batches = 1
+
+[providers.dummy]
+type = "dummy"
+prefix = "[{lang}]"
+
+[providers.cursor]
+type = "openai_compat"
+base_url = "http://cursor-openai-api:8080/v1"
+model = "composer-2.5"
+api_key_env = "CURSOR_API_KEY"
+timeout_secs = 300
+
+[providers.codex]
+type = "openai_compat"
+base_url = "https://api.openai.com/v1"
+model = "gpt-4.1"
+api_key_env = "OPENAI_API_KEY"
+timeout_secs = 120
+
+[providers.local]
+type = "openai_compat"
+base_url = "http://host.docker.internal:11434/v1"
+model = "llama3"
+api_key_env = "LOCAL_LLM_API_KEY"
+timeout_secs = 300
+
+[providers.openai]
+type = "openai_compat"
+base_url = "https://api.openai.com/v1"
+model = "gpt-4o-mini"
+api_key_env = "OPENAI_API_KEY"
+timeout_secs = 120

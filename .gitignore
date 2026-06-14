@@ -1,0 +1,18 @@
+# Build artifacts
+/target/
+
+# Local runtime data (PDFs, checkpoints, outputs)
+/data/
+*.scrollweaver/
+
+# Secrets and local config (use *.example templates)
+.env
+config/translator.toml
+
+# Tests and fixtures (local development only)
+/tests/
+/test.pdf
+
+# OS
+.DS_Store
+Thumbs.db
